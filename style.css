@@ -1,0 +1,253 @@
+:root {
+  --bg: #f5efe5;
+  --card-bg: #ffffff;
+  --accent: #c49a5a;
+  --accent-dark: #967545;
+  --green: #4b7f52;
+  --text: #2b2b2b;
+  --muted: #777;
+  --border-radius: 16px;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top, #fdf7ec 0, #f0e3cf 40%, #e6d5bf 100%);
+  color: var(--text);
+}
+
+.app-header {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--green);
+}
+
+.app-header p {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+.app-container {
+  max-width: 1100px;
+  margin: 0 auto 2rem;
+  padding: 0 1rem 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.5rem;
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  color: var(--accent-dark);
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.9rem;
+}
+
+.form-row.inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+label {
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+  color: var(--muted);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid #ddd0ba;
+  outline: none;
+  font-size: 0.95rem;
+  background: #fdf8f0;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(196, 154, 90, 0.2);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.btn {
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: white;
+}
+
+.btn.primary:hover {
+  filter: brightness(1.05);
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid #cfb893;
+  color: var(--accent-dark);
+}
+
+.btn.ghost:hover {
+  background: #f7ecdb;
+}
+
+.status-message {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  min-height: 1.1rem;
+}
+
+.status-message.success {
+  color: #1b8b3d;
+}
+
+.status-message.error {
+  color: #b42318;
+}
+
+.filters {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.table-wrapper {
+  max-height: 380px;
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid #ead7bc;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+thead {
+  background: #f3e4cd;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+th,
+td {
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid #f1e3cf;
+  text-align: right;
+}
+
+tbody tr:nth-child(even) {
+  background: #fdf7ee;
+}
+
+.receipt-link {
+  font-size: 0.75rem;
+  text-decoration: none;
+  color: var(--green);
+}
+
+.receipt-link:hover {
+  text-decoration: underline;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.summary-card {
+  border-radius: 14px;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, rgba(75, 127, 82, 0.08), rgba(196, 154, 90, 0.08));
+  border: 1px solid rgba(196, 154, 90, 0.4);
+}
+
+.summary-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.92rem;
+  color: var(--accent-dark);
+}
+
+.summary-card p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.summary-card span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.app-footer {
+  text-align: center;
+  padding: 0.75rem 1rem 1.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Responsiveness */
+@media (max-width: 900px) {
+  .app-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 1rem;
+  }
+  .app-header h1 {
+    font-size: 1.6rem;
+  }
+}

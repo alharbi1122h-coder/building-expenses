@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مصاريف البناء</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>مصاريف البناء</h1>
+    <p>تتبع جميع مصاريف مشروعك في مكان واحد</p>
+  </header>
+
+  <main class="app-container">
+    <section class="card">
+      <h2>إضافة مصروف جديد</h2>
+      <form id="expense-form">
+        <div class="form-row">
+          <label for="date">التاريخ</label>
+          <input type="date" id="date" required />
+        </div>
+
+        <div class="form-row">
+          <label for="category">البند</label>
+          <select id="category" required>
+            <option value="">اختر بندًا</option>
+            <option value="الخرسانة">الخرسانة</option>
+            <option value="البناء">البناء</option>
+            <option value="السباكة">السباكة</option>
+            <option value="الكهرباء">الكهرباء</option>
+            <option value="النجارة">النجارة</option>
+            <option value="الدهان">الدهان</option>
+            <option value="الاستشارات">الاستشارات</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="amount">المبلغ (ريال)</label>
+          <input type="number" step="0.01" id="amount" required />
+        </div>
+
+        <div class="form-row">
+          <label for="vendor">اسم المورد / المقاول</label>
+          <input type="text" id="vendor" placeholder="مثال: مؤسسة أحمد للمقاولات" />
+        </div>
+
+        <div class="form-row">
+          <label for="description">وصف مختصر</label>
+          <textarea id="description" rows="2" placeholder="مثال: صبة خرسانة للدور الأرضي"></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="receipt">صورة الفاتورة (اختياري)</label>
+          <input type="file" id="receipt" accept="image/*" />
+        </div>
+
+        <button type="submit" class="btn primary">حفظ المصروف</button>
+        <p id="form-status" class="status-message"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>تصفية وعرض المصاريف</h2>
+      <div class="filters">
+        <div class="form-row inline">
+          <label for="filter-category">تصفية حسب البند</label>
+          <select id="filter-category">
+            <option value="">الكل</option>
+            <option value="الخرسانة">الخرسانة</option>
+            <option value="البناء">البناء</option>
+            <option value="السباكة">السباكة</option>
+            <option value="الكهرباء">الكهرباء</option>
+            <option value="النجارة">النجارة</option>
+            <option value="الدهان">الدهان</option>
+            <option value="الاستشارات">الاستشارات</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+        <button id="refresh-btn" class="btn ghost">تحديث القائمة</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>البند</th>
+              <th>الوصف</th>
+              <th>المورد</th>
+              <th>المبلغ</th>
+              <th>الفاتورة</th>
+            </tr>
+          </thead>
+          <tbody id="expenses-body">
+            <!-- يتم تعبئته من جافاسكربت -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>التقارير السريعة</h2>
+      <div id="summary-container" class="summary-grid">
+        <!-- يتم تعبئته من جافاسكربت -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>نظام مصاريف البناء — نسخة أولية قابلة للتطوير</span>
+  </footer>
+
+  <!-- سكربت Supabase من CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.48.0/dist/umd/supabase.min.js"></script>
+  <!-- ملف إعداد Supabase (تقوم أنت بملئه) -->
+  <script src="supabase-config.js"></script>
+  <!-- الكود الرئيسي للتطبيق -->
+  <script src="app.js"></script>
+</body>
+</html>
